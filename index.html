@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <!-- Meta tags for social media banners, these should be filled in appropriatly as they are your "business card" -->
+  <!-- Replace the content tag with appropriate information -->
+  <meta name="description" content="We present a novel framework to quantitatively certify knowledge comprehension in LLMs.">
+  <meta property="og:title" content="Certifying Knowledge Comprehension in LLMs"/>
+  <meta property="og:description" content="Open-source LLM Certification framework for knowledge comprehension in LLM responses."/>
+  <meta property="og:url" content="ishcha.github.io/quacer_cert"/>
+  <!-- Path to banner image, should be in the path listed below. Optimal dimenssions are 1200X630-->
+  <meta property="og:image" content="static/image/your_banner_image.png" />
+  <meta property="og:image:width" content="1200"/>
+  <meta property="og:image:height" content="630"/>
+
+
+  <meta name="twitter:title" content="Certifying Knowledge Comprehension in LLMs">
+  <meta name="twitter:description" content="Open-source LLM Certification framework for knowledge comprehension in LLM responses.">
+  <!-- Path to banner image, should be in the path listed below. Optimal dimenssions are 1200X600-->
+  <meta name="twitter:image" content="static/images/your_twitter_banner_image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- Keywords for your paper to be indexed by-->
+  <meta name="keywords" content="Large Language Models, Certification, Knowledge Comprehension, Reliability, Formal Guarantees">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Certifying Knowledge Comprehension in LLMs</title>
+  <link rel="icon" type="image/x-icon" href="static/images/robot.png">
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro"
+  rel="stylesheet">
+
+  <link rel="stylesheet" href="static/css/bootstrap.min.css">
+  <link rel="stylesheet" href="static/css/adjusting-divs.min.css">
+  <link rel="stylesheet" href="static/css/custom.min.css">
+  <link rel="stylesheet" href="static/css/bulma.min.css">
+  <link rel="stylesheet" href="static/css/bulma-carousel.min.css">
+  <link rel="stylesheet" href="static/css/bulma-slider.min.css">
+  <link rel="stylesheet" href="static/css/fontawesome.all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="static/css/index.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.2/font/bootstrap-icons.min.css">
+
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <script src="https://documentcloud.adobe.com/view-sdk/main.js"></script>
+  <script defer src="static/js/fontawesome.all.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-ka7Sk0Gln4gmtz2MlQnikT1wXgYsOg+OMhuP+IlRH9sENBO0LRn5q+8nbTov4+1p" crossorigin="anonymous"></script>
+  <script src="static/js/bulma-carousel.min.js"></script>
+  <script src="static/js/bulma-slider.min.js"></script>
+  <script src="static/js/index.js"></script>
+</head>
+<body>
+<section class="hero">
+  <div class="hero-body">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered">
+        <div class="column has-text-centered">
+          <h1 class="title is-1 publication-title">Certifying Knowledge Comprehension in LLMs</h1>
+          <div class="is-size-5 publication-authors">
+            <!-- Paper authors -->
+            <span class="author-block">
+              <a href="https://sites.google.com/view/ishalogy/home" target="_blank">Isha Chaudhary</a><sup>1</sup>,
+            </span>
+            <span class="author-block">
+              <a href="https://vedaant-jain.github.io/" target="_blank">Vedaant V. Jain</a><sup>1</sup>,
+            </span>
+            <span class="author-block">
+              <a href="https://ggndpsngh.github.io/" target="_blank">Gagandeep Singh</a><sup>1</sup>
+            </span>
+          </div>
+          <div class="is-size-5 publication-authors">
+            <span class="author-block">
+              University of Illinois Urbana-Champaign<sup>1</sup><br><!--Conference Name/Date-->
+            </span>
+          </div>
+          <div class="column has-text-centered">
+            <!-- ArXiv abstract Link -->
+            <span class="link-block">
+              <a href="https://arxiv.org/pdf/2402.15929" target="_blank"
+              class="external-link button is-normal is-rounded is-dark">
+<!--                 <span class="icon">
+                  <i class="ai ai-arxiv"></i>
+                </span> -->
+                <span>Paper</span>
+              </a>
+            </span>
+            <!-- Github link -->
+            <span class="link-block">
+              <a href="https://github.com/uiuc-focal-lab/LLMCert-KC" target="_blank"
+              class="external-link button is-normal is-rounded is-dark">
+              <span class="icon">
+                <i class="fab fa-github"></i>
+              </span>
+              <span>Code</span>
+              </a>
+            </span>
+
+            <span class="link-block">
+              <a href="https://www.twitter.com/uiuc_focal_lab" target="_blank"
+              class="external-link button is-normal is-rounded is-dark">
+                <span class="icon">
+                  <i class="bi bi-twitter-x"></i>
+                </span>
+                <span>Twitter</span>
+              </a>
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- Paper abstract -->
+<section class="section hero is-light">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column">
+        <h2 class="title is-3">Abstract</h2>
+        <div class="content has-text-justified">
+          <p>
+            Large Language Models (LLMs) are increasingly used to answer questions based on their learned knowledge. However, existing evaluation methods are limited by small test sets and do not provide formal guarantees. We introduce the first specification and certification framework for knowledge comprehension in LLMs, providing formal probabilistic guarantees for reliability. Our novel specifications use knowledge graphs to represent large distributions of knowledge comprehension prompts. Applying our framework to precision medicine and general question-answering, we reveal previously unrecognized vulnerabilities in state-of-the-art LLMs due to natural noise in prompts. Our certification framework establishes performance hierarchies among LLMs, providing quantitative certificates with high-confidence bounds on performance. This approach significantly advances rigorous assessment of LLMs' knowledge comprehension capabilities.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Examples section -->
+<section class="section hero is-light">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column">
+        <h2 class="title is-3">Key Innovations</h2>
+        <div class="content has-text-justified">
+          <ul>
+            <li><strong>First Formal Certification Framework:</strong> Our work introduces the first mathematical framework for certifying knowledge comprehension in LLMs with formal guarantees.</li>
+            <li><strong>Knowledge Graph Specifications:</strong> Novel use of knowledge graphs to represent large distributions of comprehension prompts.</li>
+            <li><strong>Quantitative Certificates:</strong> Provides high-confidence bounds on LLM performance across different prompt distributions.</li>
+            <li><strong>Vulnerability Detection:</strong> Reveals how natural prompt variations can significantly degrade LLM performance.</li>
+            <li><strong>Domain Adaptability:</strong> Demonstrated in both precision medicine and general question-answering domains.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- End paper abstract -->
+<!-- Overview -->
+<section class="hero is-small">
+  <div class="hero-body">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered has-text-centered">
+        <div class="column">
+          <h2 class="title is-3">Overview</h2>
+          <div class="'content has-text-justified">
+            <p>
+              Large Language Models (LLMs) have demonstrated remarkable abilities in answering knowledge-based questions, making them valuable tools for domains like precision medicine. However, ensuring their reliability requires rigorous assessment methods beyond traditional evaluations that are limited by small test sets and lack formal guarantees.
+            </p>
+            <p style="white-space: pre-line;">
+              Our framework addresses this gap by introducing a formal specification and certification approach for knowledge comprehension in LLMs. We represent knowledge as structured graphs, enabling us to generate quantitative certificates that provide high-confidence bounds on LLM performance across large prompt distributions.
+            </p>
+            <figure>
+              <img src="static/images/intro.png" alt="Knowledge Certification Framework" style="width:100%">
+              <figcaption>Framework Overview: Our certification framework evaluates an LLM's knowledge comprehension by (1) using knowledge graphs to represent prompt distributions, (2) generating diverse prompts with natural variations, (3) evaluating responses against ground truth, and (4) producing formal certificates with probabilistic guarantees.</figcaption>
+            </figure>
+            <p style="white-space: pre-line;">
+              Through applying our framework to precision medicine and general question-answering domains, we have uncovered previously unrecognized vulnerabilities in state-of-the-art LLMs, particularly related to how natural variations in prompts affect response accuracy. We establish performance hierarchies among modern LLMs and provide quantitative metrics that can guide their future development and deployment in knowledge-critical applications.
+            </p> 
+            <p style="white-space: pre-line;">
+              Our certification methodology bridges the gap between theoretical rigor and practical evaluation, offering a robust approach to assessing and certifying LLMs for knowledge-intensive tasks.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Methodology Section -->
+<section class="hero is-small is-light">
+  <div class="hero-body">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered has-text-centered">
+        <div class="column">
+          <h2 class="title is-3">Methodology</h2>
+          <div class="content has-text-justified">
+            <p>
+              Our certification framework consists of several key components:
+            </p>
+            <h4>Knowledge Graph Representation</h4>
+            <p>
+              We use knowledge graphs to mathematically represent large distributions of prompts, enabling comprehensive testing across diverse knowledge domains. This approach allows us to capture relationships between concepts and generate diverse question formulations.
+            </p>
+            <h4>Prompt Distribution Generation</h4>
+            <p>
+              From these knowledge graphs, we systematically generate distributions of prompts that test an LLM's knowledge comprehension capabilities. These distributions include natural variations in phrasing, complexity, and specificity.
+            </p>
+            <h4>Quantitative Certification</h4>
+            <p>
+              We provide formal probabilistic guarantees through quantitative certificates that bound the probability of an LLM giving incorrect answers when faced with prompts from the specified distribution.
+            </p>
+            <figure>
+              <a href="static/images/full_method.pdf" target="_blank">
+                <img src="static/images/methodology_placeholder.png" alt="Certification Methodology" style="width:100%">
+              </a>
+              <figcaption>Our certification methodology provides high-confidence bounds on LLM performance across large distributions of knowledge-based prompts. Click the image to view the full methodology diagram.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Key Results Section -->
+<section class="hero is-small">
+  <div class="hero-body">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered has-text-centered">
+        <div class="column">
+          <h2 class="title is-3">Key Results</h2>
+          <div class="content has-text-justified">
+            <h4>Uncovering Vulnerabilities</h4>
+            <p>
+              Our certification framework reveals previously unidentified vulnerabilities in state-of-the-art LLMs, particularly in how they handle natural variations in prompt phrasing and structure.
+            </p>
+            <h4>Performance Hierarchy</h4>
+            <p>
+              We establish a clear performance hierarchy among modern LLMs in knowledge comprehension tasks, providing quantitative metrics for comparison.
+            </p>
+            <h4>Domain-Specific Insights</h4>
+            <p>
+              In precision medicine, we show how certification can identify which models are most reliable for answering critical healthcare questions, with implications for clinical deployment.
+            </p>
+            <figure>
+              <img src="static/images/example_distracted.png" alt="Example of Distracted LLM Responses" style="width:100%">
+              <figcaption>Example of LLM performance degradation due to natural prompt variations. Our framework can certify reliability bounds even in the presence of such distractions in input prompts.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!--BibTex citation -->
+<section class="section" id="BibTeX">
+  <div class="container is-max-desktop content">
+    <h2 class="title">BibTeX</h2>
+    <pre><code>@article{chaudhary2024certifying,
+  title={Certifying Knowledge Comprehension in LLMs},
+  author={Chaudhary, Isha and Jain, Vedaant V. and Singh, Gagandeep},
+  journal={arXiv preprint arXiv:2402.15929},
+  year={2024}
+}</code></pre>
+  </div>
+</section>
+
+<!-- Ethics -->
+<section class="hero is-small is-light">
+  <section class="hero is-small">
+    <div class="hero-body">
+      <div class="container is-max-desktop">
+        <div class="columns is-centered has-text-centered">
+          <div class="column">
+            <h2 class="title is-3">Ethics Statement</h2>
+            <div class="content has-text-justified">
+              <p>
+                Our work aims to enhance the reliability of LLMs in knowledge-critical domains like healthcare through rigorous certification. While our framework helps identify vulnerabilities, it also provides a path toward more trustworthy AI systems. We recognize the potential societal impacts of LLM deployment in sensitive domains and believe our certification approach contributes to responsible AI development by providing formal guarantees about model reliability. We have made our framework open-source to promote transparency and facilitate broader community engagement in improving LLM reliability.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</section>
+
+<!--End BibTex citation -->
+  <footer class="footer">
+  <div class="container">
+    <div class="columns is-centered">
+      <div class="column is-8">
+        <div class="content">
+          <p>
+            This page was built using the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank">Academic Project Page Template</a> which was adopted from the <a href="https://nerfies.github.io" target="_blank">Nerfies</a> project page.
+            You are free to borrow the of this website, we just ask that you link back to this page in the footer. <br><br> This website is licensed under a <a rel="license"  href="http://creativecommons.org/licenses/by-sa/4.0/" target="_blank">Creative
+            Commons Attribution-ShareAlike 4.0 International License</a>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+  </body>
+  </html>
